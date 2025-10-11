@@ -7,7 +7,6 @@ function reverseArray(array) {
   // }
 
   for (let i = 0; i <= array.length - 1; i++) {
-    console.log({ i, n: array.length - i - 1 });
     reversed[i] = array[array.length - i - 1];
   }
 
@@ -15,3 +14,13 @@ function reverseArray(array) {
 }
 
 reverseArray(arr);
+
+function reverseArrayInPlace(arr) {
+  if (arr.length === 0) return [];
+  if (arr.length) {
+    const last = arr[arr.length - 1];
+    return [last, ...reverseArrayInPlace(arr.slice(0, -1))];
+  }
+}
+
+reverseArrayInPlace(arr);
