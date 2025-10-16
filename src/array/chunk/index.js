@@ -39,15 +39,36 @@ function chunk(array, size) {
   //   }, []);
 }
 
-function chunk(arr, size) {
-  const chunked = [];
-  let idx = 0;
-  while (idx < arr.length) {
-    chunked.push(arr.slice(idx, idx + size));
-    idx += size;
-  }
+// function chunk(arr, size) {
+//   const chunked = [];
+//   let idx = 0;
+//   while (idx < arr.length) {
+//     chunked.push(arr.slice(idx, idx + size));
+//     idx += size;
+//   }
 
-  return chunked;
+//   return chunked;
+// }
+
+/********* PREFERRED *********/
+
+function chunk(arr, size) {
+  const result = [];
+
+  arr.forEach((el) => {
+    // Get the last chunk
+    let lastChunk = result[result.length - 1];
+
+    // If there's no last chunk or it's full, start a new one
+    if (!lastChunk || lastChunk.length === size) {
+      result.push([el]);
+    } else {
+      // Otherwise, add to the existing chunk
+      lastChunk.push(el);
+    }
+  });
+
+  return result;
 }
 
 module.exports = chunk;
