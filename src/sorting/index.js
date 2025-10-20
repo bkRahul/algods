@@ -13,7 +13,20 @@ let array = [9, 6, 7, 1, 11, 8, 2];
 6. Continue until no swaps are needed.
 */
 
-function bubbleSort(arr) {}
+function bubbleSort(arr) {
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = 0; j < arr.length - i - 1; j++) {
+      console.log(arr[j], arr[j + 1]); // to see comparisons
+      if (arr[j] > arr[j + 1]) {
+        // swap
+        let temp = arr[j];
+        arr[j] = arr[j + 1];
+        arr[j + 1] = temp;
+      }
+    }
+  }
+  return arr;
+}
 
 bubbleSort(array);
 

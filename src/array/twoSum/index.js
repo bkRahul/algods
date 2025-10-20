@@ -21,7 +21,6 @@ function findTwoSum(arr, sum) {
     console.log({ numberToFind });
     for (let p2 = p1 + 1; p2 < arr.length; p2++) {
       console.log({ p2, value: arr[p2] });
-
       if (numberToFind === arr[p2]) {
         return [p1, p2];
       }

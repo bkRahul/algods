@@ -8,6 +8,19 @@
 //   anagrams('RAIL! SAFETY!', 'fairy tales') --> True
 //   anagrams('Hi there', 'Bye there') --> False
 
+// function cleanString(str) {
+//   return str.replace(/[^\w]/g, "").toLowerCase();
+// }
+
+// function anagrams(stringA, stringB) {
+//   return (
+//     cleanString(stringA).split("").sort().join("") ===
+//     cleanString(stringB).split("").sort().join("")
+//   );
+// }
+
+/********* PREFERRED *********/
+
 function buildCharMap(str) {
   const obj = {};
   for (let char of str.replace(/[^\w]/g, "").toLowerCase()) {
@@ -16,30 +29,19 @@ function buildCharMap(str) {
   return obj;
 }
 
-function cleanString(str) {
-  return str.replace(/[^\w]/g, "").toLowerCase();
-}
-
 function anagrams(stringA, stringB) {
-  return (
-    cleanString(stringA).split("").sort().join("") ===
-    cleanString(stringB).split("").sort().join("")
-  );
+  let charMapStringA = buildCharMap(stringA);
+  let charMapStringB = buildCharMap(stringB);
+
+  if (Object.keys(charMapStringA).length !== Object.keys(charMapStringB).length)
+    return false;
+  for (let char in charMapStringA) {
+    if (charMapStringA[char] !== charMapStringB[char]) {
+      return false;
+    }
+  }
+  return { charMapStringA, charMapStringB };
 }
-
-// function anagrams(stringA, stringB) {
-//   let charMapStringA = buildCharMap(stringA);
-//   let charMapStringB = buildCharMap(stringB);
-
-//   if (Object.keys(charMapStringA).length !== Object.keys(charMapStringB).length)
-//     return false;
-//   for (let char in charMapStringA) {
-//     if (charMapStringA[char] !== charMapStringB[char]) {
-//       return false;
-//     }
-//   }
-//   return { charMapStringA, charMapStringB };
-// }
 
 anagrams("rail safety", "fairy tales");
 
